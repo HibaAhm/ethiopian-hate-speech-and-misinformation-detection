@@ -1,0 +1,64 @@
+# Adjustable project settings. Secrets belong in .env, not here.
+
+project:
+  name: ehsmd
+  group: "Group 03"
+  title: "Ethiopian Social Media Misinformation and Toxic Speech Detection Engine"
+  languages:
+    - am
+    - om
+    - mixed
+
+paths:
+  raw_data: data/raw
+  interim_data: data/interim
+  processed_data: data/processed
+  annotated_data: data/annotated
+  splits: data/splits
+  validation_report: data/validation/report.json
+  dataset_registry: configs/datasets.yaml
+  labels: configs/labels.yaml
+  models: models
+  evaluation_reports: evaluation/reports
+  evaluation_figures: evaluation/figures
+  explainability: explainability/outputs
+
+tasks:
+  - sentiment
+  - hate_speech
+  - misinformation
+
+# Training stays off until annotation and dataset validation are complete.
+training:
+  enabled: false
+  require_validation_report: true
+  seed: 42
+  # GPU experiments run in notebooks/colab, not in this repository's default path.
+  runtime: colab
+
+collection:
+  # Add a public channel or domain only after permission and ethics review.
+  telegram_allowlist: []
+  web_domain_allowlist: []
+  respect_robots_txt: true
+  overwrite_raw_data: false
+
+preprocessing:
+  unicode_form: NFC
+  collapse_whitespace: true
+  lowercase_latin: false
+
+models:
+  # Candidates only. None is selected, and none has been fine-tuned for this project.
+  # Confirm the model card, license, and language coverage before use.
+  candidates:
+    - id: Davlan/afro-xlmr-base
+      role: multilingual-candidate
+      notes: "XLM-R adapted to African languages, including Amharic and Oromo. Alabi et al., 2022."
+    - id: castorini/afriberta_base
+      role: multilingual-candidate
+      notes: "AfriBERTa base, pretrained on Amharic and Afaan Oromoo among other languages. Ogueji et al., 2021."
+    - id: xlm-roberta-base
+      role: baseline-candidate
+      notes: "General multilingual baseline. Compare against the African-language models on our own test split."
+  selected: null

@@ -1,0 +1,46 @@
+# Group 03 — Ethiopian Social Media Misinformation and Toxic Speech Detection
+# Target interpreter: Python 3.11
+#
+# Install:
+#   python -m venv .venv
+#   .venv\Scripts\activate
+#   pip install -r requirements.txt
+#
+# On Google Colab, keep the runtime's CUDA build of torch. Do not reinstall torch
+# from this file unless you intend to replace that build.
+
+# Configuration and data handling
+pyyaml>=6.0.1
+python-dotenv>=1.0.1
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+
+# Collection
+telethon>=1.36
+beautifulsoup4>=4.12
+lxml>=5.1
+scrapy>=2.11
+
+# Modeling. Used on Colab for GPU work. Not required to run the phase-0 tests.
+torch>=2.2
+transformers>=4.44
+tokenizers>=0.19
+sentencepiece>=0.2
+protobuf>=4.25
+datasets>=2.20
+accelerate>=0.33
+
+# Explainability. Used only after a real checkpoint exists.
+shap>=0.46
+lime>=0.2.0.1
+
+# Serving and demo
+fastapi>=0.115
+uvicorn[standard]>=0.30
+streamlit>=1.39
+pydantic>=2.8
+httpx>=0.27
+
+# Tests
+pytest>=8.2

@@ -1,0 +1,4 @@
+# Registry of datasets this project is allowed to use.
+# Add an entry only after the file is acquired, licensed, and checksummed.
+# Do not invent row counts, licenses, or checksums.
+datasets: []

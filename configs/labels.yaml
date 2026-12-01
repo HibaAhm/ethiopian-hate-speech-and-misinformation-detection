@@ -1,0 +1,46 @@
+# Proposed annotation schema. Lock this with the supervisor before annotation starts.
+# The three tasks are labeled independently. Sentiment does not imply the other two.
+
+languages:
+  - am       # Amharic
+  - om       # Afaan Oromoo
+  - en       # English spans inside code-switched posts
+  - mixed    # More than one language in the same post
+  - unknown
+
+sentiment:
+  - negative
+  - neutral
+  - positive
+
+hate_speech:
+  - none
+  - offensive
+  - hate
+
+# Used only when hate_speech is offensive or hate. "none" is required when hate_speech is none.
+hate_targets:
+  - none
+  - ethnicity
+  - religion
+  - gender
+  - politics
+  - other
+  - unspecified
+
+# Screening labels, not a published fact-check.
+# misleading and supported require a source note. unverified means a claim was seen and no evidence was recorded.
+misinformation:
+  - no_claim
+  - unverified
+  - misleading
+  - supported
+  - not_applicable
+
+constraints:
+  hate_none_label: none
+  hate_none_target: none
+  claim_labels_requiring_notes:
+    - unverified
+    - misleading
+    - supported

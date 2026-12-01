@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Datasets stay outside Git. Originals must never be overwritten or published from this repo.
+data/raw/*
+data/interim/*
+data/processed/*
+data/annotated/*
+data/splits/*
+data/validation/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+!data/annotated/.gitkeep
+!data/splits/.gitkeep
+!data/validation/.gitkeep
+!data/README.md
+
+# Model checkpoints and large artifacts
+models/*
+!models/.gitkeep
+!models/README.md
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# Saved metrics, plots, and explanation artifacts
+evaluation/reports/*
+evaluation/figures/*
+!evaluation/reports/.gitkeep
+!evaluation/figures/.gitkeep
+explainability/outputs/*
+!explainability/outputs/.gitkeep
+
+# Environment variables, credentials, and Telegram sessions
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+
+# Experiment outputs
+runs/
+logs/
+wandb/
+outputs/
