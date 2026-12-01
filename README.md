@@ -2,19 +2,19 @@
 
 Group 03 research project. The engine will classify Amharic, Afaan Oromoo, and code-switched social-media text for sentiment, hate speech, and misinformation screening.
 
-This repository is the phase-0 scaffold. It has configuration, module boundaries, a training gate, and tests. It does not contain a dataset, a checkpoint, or evaluation results.
+This repository has the phase-0 scaffold and the phase-1 collection engine. It does not contain a dataset, a checkpoint, or evaluation results. No Telegram channel, news site, or social platform is enabled.
 
 The library import name is `ehsmd`.
 
 ## What you can run now
 
 - Unit tests.
+- Telegram, news, and social collectors. Dry-run against the empty configuration exits with code 2.
 - A FastAPI app with `/health`, `/tasks`, and a `/predict` route that returns HTTP 503.
 - A Streamlit page that explains why scoring is unavailable.
 
 ## What is not implemented
 
-- Telegram or web collection.
 - Annotation guidelines beyond the label file.
 - Dataset validation reports.
 - Model training, including Colab notebooks that fit a model.
@@ -33,7 +33,7 @@ pyproject.toml              Package metadata and pytest path
 configs/                    Labels, paths, model candidates, dataset registry
 docs/implementation_plan.md Phased plan and future commit messages
 src/ehsmd/                  Library code
-  collection/               Allowlist checks for Telethon and web collection
+  collection/               Telegram, news, and official-API social collectors
   preprocessing/            Unicode cleanup and script detection
   annotation/               Label-schema validation
   training/                 Gate that blocks fitting
@@ -85,7 +85,20 @@ pip install -e .
 pytest
 ```
 
-The tests check configuration, text cleanup, the label schema, collection guards, the training gate, macro-F1 arithmetic, and the API. They do not download data or load a neural model.
+The tests check configuration, text cleanup, the label schema, collection, the training gate, macro-F1 arithmetic, and the API. Collection tests use synthetic text. They do not call Telegram or a public site.
+
+## Collection
+
+Set `PYTHONPATH` so the `ehsmd` package imports, then dry-run each collector:
+
+```powershell
+$env:PYTHONPATH = "src"
+python -m ehsmd.collection telegram --dry-run
+python -m ehsmd.collection news --dry-run
+python -m ehsmd.collection social --dry-run
+```
+
+Each command currently exits with code 2 because no source is approved. Details, live commands, and the resume rules are in `docs/collection_guide.md`. Permissions are in `docs/data_sources.md`.
 
 ## API
 
@@ -122,6 +135,7 @@ Submit a post. The page reports that inference is unavailable. It does not call 
 | File | Use |
 | --- | --- |
 | `configs/config.yaml` | Paths, tasks, collection allowlists, training switch, model candidates |
+| `configs/collection.yaml` | Channel list, news adapters, social platforms, page size, and retries |
 | `configs/labels.yaml` | Annotation labels |
 | `configs/datasets.yaml` | Acquired datasets only. It starts empty. |
 | `.env` | Telegram credentials and the local model directory |
@@ -130,7 +144,7 @@ Change allowlists, seeds, and paths in these files. Do not put secrets in YAML.
 
 ## Data and weights
 
-`data/raw/` is immutable. Later collection code must use `ehsmd.storage.raw_output_path`, which refuses to replace an existing file. Derived files go to `data/interim/` or `data/processed/`.
+`data/raw/` is append-only. Collectors add new JSONL and CSV lines and do not rewrite existing lines. One-shot files still go through `ehsmd.storage.raw_output_path`, which refuses to replace an existing file. Derived files go to `data/interim/` or `data/processed/`.
 
 Checkpoints belong in `models/` or on Google Drive. Git ignores dataset files and weights. See `data/README.md` and `models/README.md`.
 
@@ -140,4 +154,4 @@ GPU experiments will be notebooks under `notebooks/colab/`. Keep Colab's CUDA Py
 
 ## Next step
 
-Follow phase 1 in `docs/implementation_plan.md`: permissions, source allowlists, and collection. Do not enable `training.enabled` and do not add a validation report by hand.
+Approve a source and follow `docs/collection_guide.md`. Do not enable `training.enabled` and do not add a validation report by hand.

@@ -16,7 +16,6 @@ htmlcov/
 .ipynb_checkpoints/
 
 # Datasets stay outside Git. Originals must never be overwritten or published from this repo.
-data/raw/*
 data/interim/*
 data/processed/*
 data/annotated/*
@@ -54,6 +53,20 @@ explainability/outputs/*
 !.env.example
 *.session
 *.session-journal
+sessions/
+
+# Collected files stay outside Git. Placeholders in the source folders stay tracked.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/telegram/
+!data/raw/news/
+!data/raw/social_media/
+data/raw/telegram/*
+data/raw/news/*
+data/raw/social_media/*
+!data/raw/telegram/.gitkeep
+!data/raw/news/.gitkeep
+!data/raw/social_media/.gitkeep
 
 # Experiment outputs
 runs/

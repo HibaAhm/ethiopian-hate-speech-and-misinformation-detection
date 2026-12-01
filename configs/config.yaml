@@ -22,6 +22,7 @@ paths:
   evaluation_reports: evaluation/reports
   evaluation_figures: evaluation/figures
   explainability: explainability/outputs
+  collection_config: configs/collection.yaml
 
 tasks:
   - sentiment
@@ -37,9 +38,11 @@ training:
   runtime: colab
 
 collection:
-  # Add a public channel or domain only after permission and ethics review.
+  # Add a public channel, domain, or platform id only after permission and ethics review.
+  # configs/collection.yaml lists the work items. Every enabled item must also appear here.
   telegram_allowlist: []
   web_domain_allowlist: []
+  social_platform_allowlist: []
   respect_robots_txt: true
   overwrite_raw_data: false
 

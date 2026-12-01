@@ -2,17 +2,17 @@
 
 Group 03 — Ethiopian Social Media Misinformation and Toxic Speech Detection Engine.
 
-This plan sequences the work. Only phase 0 is in the repository. Do not start a later phase by filling in placeholder metrics, sample rows, or a model id.
+This plan sequences the work. Phase 0 and the phase-1 collection engine are in the repository. No crawl source is enabled. Public sentiment and hate-speech files are audited in `docs/dataset_audit.md`. That audit does not approve training. Do not fill in placeholder metrics, sample rows, or a model id.
 
 ## Current status
 
 | Phase | Name | State |
 | --- | --- | --- |
-| 0 | Project scaffold | Ready to commit |
-| 1 | Permissions and collection | Not started |
+| 0 | Project scaffold | Committed |
+| 1 | Permissions and collection | Engine implemented. Allowlists are empty. Live collection waits on permission. |
 | 2 | Preprocessing | Only Unicode cleanup and script detection exist |
 | 3 | Annotation | Schema validator exists; no guide and no labels |
-| 4 | Dataset validation | Gate exists; no report |
+| 4 | Dataset validation | Public sentiment and hate files audited. Report status is `audited`, not `passed`. Training stays blocked. |
 | 5 | Training on Colab | Blocked |
 | 6 | Evaluation | Helper exists; no project scores |
 | 7 | Explainability | Interface exists; SHAP and LIME are not called |
@@ -84,7 +84,7 @@ training blocked until a real validation report exists.
 
 Goal: store permitted public text in `data/raw/` without changing those files later.
 
-Before writing a crawler:
+The collection engine is in `src/ehsmd/collection/`. How to run it is in `docs/collection_guide.md`. The committed allowlists are empty, so a live run still waits on permission:
 
 1. List candidate sources: public Telegram channels and public web pages. Record why each source is in scope.
 2. Complete the university ethics or supervisor review the department requires.
@@ -92,21 +92,17 @@ Before writing a crawler:
 4. Put approved Telegram channels in `collection.telegram_allowlist` and approved hostnames in `collection.web_domain_allowlist`.
 5. Fill `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` only in `.env`.
 
-Then implement:
-
-- `src/ehsmd/collection/telegram.py` may import Telethon only after `assert_telegram_ready` passes. Save posts as new files through `raw_output_path`.
-- A Scrapy project or a small BeautifulSoup fetcher under `src/ehsmd/collection/` for the web allowlist. It must stop on a host that is not approved.
-- A source manifest beside each raw file: retrieval time, tool version, source name, and the config allowlist entry used. Put the manifest outside Git if it contains post text or user ids.
-- Opaque `source_id` values. Keep any username-to-id map in a local file that gitignore already covers, or do not store usernames at all.
-- Tests with a fake client or saved HTML fixture. Tests must not hit the network.
+The engine appends JSONL and CSV under `data/raw/telegram/`, `data/raw/news/`, and `data/raw/social_media/`. It does not rewrite existing lines. News pages use BeautifulSoup. Social comments run only through a registered official API client. Tests use synthetic text and do not call the network.
 
 Do not scrape private chats, stories that require a login beyond the approved API, or any source that failed the review.
 
-Acceptance:
+Acceptance for a later live run:
 
 - A raw file exists locally, is listed in `configs/datasets.yaml` with a computed sha256, and is not tracked by Git.
-- Running collection twice does not change the original file.
+- Running collection twice does not change the original lines.
 - An empty allowlist still raises the existing errors.
+
+Acceptance for this implementation: `pytest` passes, and the three dry-run commands exit with code 2 while no source is configured.
 
 Suggested commit:
 

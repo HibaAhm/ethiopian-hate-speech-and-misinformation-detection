@@ -1,0 +1,32 @@
+# Collection settings.
+# Secrets stay in .env. Add a source only after the permission review in docs/data_sources.md.
+# Enabled work items must also be listed in configs/config.yaml.
+
+telegram:
+  channels: []
+  start_date: null
+  end_date: null
+  page_size: 100
+  # Live Telegram collection requires start_date or max_pages so a run is bounded.
+  max_pages: null
+
+news:
+  adapters: []
+  # Live news collection requires max_pages. One page is one listing page.
+  max_pages: null
+
+social_media:
+  platforms: []
+  # Live social collection requires max_pages.
+  max_pages: null
+
+runtime:
+  request_delay_seconds: 1.0
+  max_response_bytes: 2000000
+  max_flood_wait_seconds: 900
+  user_agent: "EHS-MD-research/0.1 (university project; public-source collection)"
+  retry:
+    max_attempts: 4
+    base_delay_seconds: 1.0
+    max_delay_seconds: 60
+  log_dir: logs/collection

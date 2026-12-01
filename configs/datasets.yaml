@@ -1,4 +1,102 @@
-# Registry of datasets this project is allowed to use.
-# Add an entry only after the file is acquired, licensed, and checksummed.
-# Do not invent row counts, licenses, or checksums.
-datasets: []
+# Registry of datasets this project has acquired.
+# Checksums were computed from the local files. Do not edit them by hand.
+datasets:
+- id: afrisenti-amh-train
+  name: masakhane/afrisenti train
+  location: data/raw/huggingface/afrisenti-amh/train.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - am
+  tasks:
+  - sentiment
+  sha256: 70408ef3dc742039d23347fa8d8ef553a01de4624c67153259d8f5223de84fca
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 5984
+- id: afrisenti-amh-validation
+  name: masakhane/afrisenti validation
+  location: data/raw/huggingface/afrisenti-amh/validation.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - am
+  tasks:
+  - sentiment
+  sha256: b5b803b7591eb8b45710131f8ea263d369794ff5e681b327c5a605df01c796f8
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 1497
+- id: afrisenti-amh-test
+  name: masakhane/afrisenti test
+  location: data/raw/huggingface/afrisenti-amh/test.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - am
+  tasks:
+  - sentiment
+  sha256: a3b2425d20af63371c20dd8c5248ffec7317454a7bad513fa58e00de81669819
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 1999
+- id: afrisenti-orm-train
+  name: masakhane/afrisenti train
+  location: data/raw/huggingface/afrisenti-orm/train.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - om
+  tasks:
+  - sentiment
+  sha256: 525aba756622bbb1885ee8a9522cc6e492bdd7f7cccca295671a5cf7e13b61f8
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 11763
+- id: afrisenti-orm-validation
+  name: masakhane/afrisenti validation
+  location: data/raw/huggingface/afrisenti-orm/validation.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - om
+  tasks:
+  - sentiment
+  sha256: 241f34efdc5ef38b425dfe3e368458c459a0cbcec74476c4226f171e2f7ec42c
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 396
+- id: afrisenti-orm-test
+  name: masakhane/afrisenti test
+  location: data/raw/huggingface/afrisenti-orm/test.tsv
+  license: cc-by-nc-sa-2.0
+  languages:
+  - om
+  tasks:
+  - sentiment
+  sha256: 33d3c10bc2e1795ea6f14f1efda1033be687e5a4fb3124c73f89bc42dc378651
+  source_url: https://huggingface.co/datasets/masakhane/afrisenti
+  rows: 2096
+- id: amharic-hate-speech-train
+  name: uhhlt/amharichatespeechranlp train
+  location: data/raw/huggingface/amharic-hate-speech/train.tsv
+  license: not-stated-on-dataset-card
+  languages:
+  - am
+  tasks:
+  - hate_speech
+  sha256: bccb82e9c777f04b3645e1de74c56520959e43ba782123c827805bbd42d3c6a5
+  source_url: https://huggingface.co/datasets/uhhlt/amharichatespeechranlp
+  rows: 12000
+- id: amharic-hate-speech-validation
+  name: uhhlt/amharichatespeechranlp validation
+  location: data/raw/huggingface/amharic-hate-speech/validation.tsv
+  license: not-stated-on-dataset-card
+  languages:
+  - am
+  tasks:
+  - hate_speech
+  sha256: 9d5767e0b52a876de1f87cd685e4a77cdf8564b463dbc547d202401680a61edf
+  source_url: https://huggingface.co/datasets/uhhlt/amharichatespeechranlp
+  rows: 1500
+- id: amharic-hate-speech-test
+  name: uhhlt/amharichatespeechranlp test
+  location: data/raw/huggingface/amharic-hate-speech/test.tsv
+  license: not-stated-on-dataset-card
+  languages:
+  - am
+  tasks:
+  - hate_speech
+  sha256: 245e88a99894e6687acfca686c6661ad87387fe7ca10750e85e42c72025c1fbb
+  source_url: https://huggingface.co/datasets/uhhlt/amharichatespeechranlp
+  rows: 1501

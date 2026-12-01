@@ -1,0 +1,86 @@
+# Public Hugging Face datasets used instead of a new crawl.
+# Licenses are copied from the dataset card. A missing SPDX id is recorded as such.
+# AfriHate is attempted and skipped if the hub refuses access.
+
+sources:
+  - id: afrisenti-amh
+    hub_id: masakhane/afrisenti
+    source_url: https://huggingface.co/datasets/masakhane/afrisenti
+    license: cc-by-nc-sa-2.0
+    task: sentiment
+    language: am
+    text_column: tweet
+    label_column: label
+    columns: [tweet, label]
+    label_map:
+      negative: negative
+      neutral: neutral
+      positive: positive
+    files:
+      - split: train
+        filename: data/amh/train.tsv
+      - split: validation
+        filename: data/amh/dev.tsv
+      - split: test
+        filename: data/amh/test.tsv
+
+  - id: afrisenti-orm
+    hub_id: masakhane/afrisenti
+    source_url: https://huggingface.co/datasets/masakhane/afrisenti
+    license: cc-by-nc-sa-2.0
+    task: sentiment
+    language: om
+    text_column: tweet
+    label_column: label
+    columns: [tweet, label]
+    label_map:
+      negative: negative
+      neutral: neutral
+      positive: positive
+    files:
+      - split: train
+        filename: data/orm/train.tsv
+      - split: validation
+        filename: data/orm/dev.tsv
+      - split: test
+        filename: data/orm/test.tsv
+
+  - id: amharic-hate-speech
+    hub_id: uhhlt/amharichatespeechranlp
+    source_url: https://huggingface.co/datasets/uhhlt/amharichatespeechranlp
+    license: not-stated-on-dataset-card
+    license_note: "The dataset card has no SPDX license. Ayele et al. 2023 describe the release as permissive."
+    task: hate_speech
+    language: am
+    text_column: text
+    label_column: label
+    columns: [label, text]
+    label_map:
+      hate: hate
+      offensive: offensive
+      normal: none
+    annotator_columns: [record_id, annotator_a, annotator_b, gold, text]
+    files:
+      - split: train
+        filename: train.tsv
+      - split: validation
+        filename: dev.tsv
+      - split: test
+        filename: test.tsv
+    annotator_files:
+      - split: train
+        filename: with_annotators_train.tsv
+      - split: validation
+        filename: with_annotators_dev.tsv
+      - split: test
+        filename: with_annotators_test.tsv
+
+skipped:
+  - id: afrihate-amh-orm
+    hub_id: afrihate/afrihate
+    license_on_card: apache-2.0
+    reason: >-
+      The dataset card lists Amharic and Oromo files, and the card license is
+      apache-2.0. An anonymous download of data/amh/train.tsv returned 401
+      because the data files are gated. No token was used and the files were
+      not downloaded.

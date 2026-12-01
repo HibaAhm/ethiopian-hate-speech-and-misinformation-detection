@@ -30,7 +30,7 @@ def test_labels_cover_the_three_tasks() -> None:
     assert "no_claim" in labels["misinformation"]
 
 
-def test_empty_dataset_registry_is_valid() -> None:
+def test_dataset_registry_is_valid() -> None:
     validate_dataset_registry(load_dataset_registry())
 
 
