@@ -1,0 +1,7 @@
+source_name,website_url,language,source_type,permission_status,approval_status,notes
+Fana Broadcasting Corporate,https://www.fanabc.com/,am,news,not_reviewed,pending,Checked 2026-12-01: www.fanabc.com did not resolve from this machine. Terms and robots.txt were not retrieved. Do not crawl.
+Ethiopian Broadcasting Corporation,https://www.ebc.et/,am,news,not_reviewed,pending,Checked 2026-12-01: https://www.ebc.et/robots.txt returned 404. Terms were not reviewed. A missing robots file is not permission to crawl.
+Oromia Broadcasting Network,,om,news,not_reviewed,pending,Candidate broadcaster. The public website URL was not confirmed in this repository. Do not crawl.
+Addis Standard,https://addisstandard.com/,en,news,not_reviewed,pending,Checked 2026-12-01: https://addisstandard.com/robots.txt returned 403. No article was downloaded. Terms remain unreviewed.
+BBC Amharic,https://www.bbc.com/amharic,am,news,not_reviewed,pending,Checked 2026-12-01: https://www.bbc.com/robots.txt returned 200 and says not to scrape or create datasets. Terms: https://www.bbc.co.uk/terms. Do not crawl.
+BBC Afaan Oromoo,https://www.bbc.com/afaanoromoo,om,news,not_reviewed,pending,Checked 2026-12-01: same BBC robots.txt refusal as the Amharic row. Terms: https://www.bbc.co.uk/terms. Do not crawl.

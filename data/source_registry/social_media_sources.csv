@@ -1,0 +1,7 @@
+platform,source_name,access_mode,language,permission_status,approval_status,notes
+telegram,Public Telegram channels in telegram_sources.csv,official_client_api,mixed,see_telegram_registry,see_telegram_registry,Collection is limited to approved public broadcast channels. Personal accounts and private groups are out of scope.
+news_comments,Comments on approved news articles,not_selected,,not_reviewed,pending,Comment collection is not enabled. Author names must not be stored.
+facebook,Public Facebook pages,not_selected,,not_reviewed,pending,No official API client is registered. Do not scrape pages or private accounts.
+x,Public X posts,not_selected,,not_reviewed,pending,No official API client is registered. Do not scrape accounts.
+tiktok,Public TikTok posts,not_selected,,not_reviewed,pending,No official API client is registered. Do not scrape accounts.
+youtube,Public YouTube videos and captions,not_selected,,not_reviewed,pending,No official API client is registered. Do not download videos.

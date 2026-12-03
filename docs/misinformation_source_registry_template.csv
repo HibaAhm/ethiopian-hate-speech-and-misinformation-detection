@@ -1,0 +1,2 @@
+source_name,website_url,language,source_role,permission_status,approval_status,notes
+Example Publisher,https://example.test/,am,evidence,not_reviewed,pending,Replace this example. Do not collect it. Copy reviewed rows into data/source_registry/misinformation_sources.csv.
