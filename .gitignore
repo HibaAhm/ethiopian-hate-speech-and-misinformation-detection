@@ -3,6 +3,7 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+.env*
 *.egg-info/
 dist/
 build/
@@ -56,17 +57,29 @@ explainability/outputs/*
 sessions/
 
 # Collected files stay outside Git. Placeholders in the source folders stay tracked.
+data/archive/*
+!data/archive/.gitkeep
 data/raw/*
 !data/raw/.gitkeep
 !data/raw/telegram/
 !data/raw/news/
 !data/raw/social_media/
+!data/raw/benchmarks/
+!data/raw/misinformation/
 data/raw/telegram/*
 data/raw/news/*
 data/raw/social_media/*
+data/raw/benchmarks/*
+data/raw/misinformation/*
 !data/raw/telegram/.gitkeep
+# The two 20-message test files are small enough to review. Later posts stay ignored.
+!data/raw/telegram/afanoromofana.jsonl
+!data/raw/telegram/fanatelevision.jsonl
 !data/raw/news/.gitkeep
 !data/raw/social_media/.gitkeep
+!data/raw/benchmarks/.gitkeep
+!data/raw/benchmarks/README.md
+!data/raw/misinformation/.gitkeep
 
 # Experiment outputs
 runs/

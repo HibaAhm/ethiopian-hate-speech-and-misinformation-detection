@@ -153,6 +153,15 @@ class _FloodWait(Exception):
         self.seconds = seconds
 
 
+def _visible_password() -> str:
+    """Read the Telegram cloud password with a normal prompt.
+
+    Cursor's terminal does not accept Telethon's hidden password prompt.
+    The characters are visible. The value is not printed again and is not written to ``.env``.
+    """
+    return input("Please enter your password. It will be visible. Press Enter when done: ")
+
+
 def authorize_session(settings: CollectionSettings, environ: dict[str, str] | None = None) -> None:
     """Run Telethon's login flow and disconnect without reading messages."""
     env = os.environ if environ is None else environ
@@ -177,7 +186,7 @@ def authorize_session(settings: CollectionSettings, environ: dict[str, str] | No
     settings.session_dir.mkdir(parents=True, exist_ok=True)
     client = TelegramClient(str(settings.session_dir / session_name), api_id, api_hash)
     try:
-        client.start()
+        client.start(password=_visible_password)
     finally:
         client.disconnect()
 
